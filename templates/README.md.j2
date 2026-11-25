@@ -5,73 +5,47 @@
   <img src="assets/pixel-banner.svg?v={{ sha }}-single-line-name" width="100%" alt="{{ profile.name }} - {{ profile.tagline }}" />
 </picture>
 <img src="assets/pixel-divider.svg?v={{ sha }}" width="100%" height="16" alt="" />
-</div>
-
-<table width="100%" cellpadding="10"><tr><td bgcolor="#12161d">
-
-<img src="assets/generated/section-header-who-i-am.svg?v={{ sha }}" width="100%" alt="Who I Am" /><br/><br/>
-{{ profile.who_i_am }}
-
-<br/>
-
-<img src="assets/generated/section-header-what-i-do.svg?v={{ sha }}" width="100%" alt="What I Do" /><br/><br/>
-{{ profile.what_i_do }}
-
-<br/>
-
-<img src="assets/generated/section-header-vision.svg?v={{ sha }}" width="100%" alt="Vision" /><br/><br/>
-{{ profile.vision }}
-
-<br/>
-
-<img src="assets/generated/section-header-beyond-code.svg?v={{ sha }}" width="100%" alt="Beyond Code" /><br/><br/>
-{{ profile.beyond_code }}
-
-</td></tr></table>
-
-<br/>
-
-<div align="center">
+<p><strong>{{ profile.headline | e }}</strong></p>
+<p>{{ profile.tagline_footer | e }}</p>
 {{ socials_html | safe }}
 </div>
 
 <br/>
+
+## About Me
+
+{{ profile.who_i_am }}
+
+## What I Build
+
+{{ profile.what_i_do }}
+
+<p><strong>Current focus:</strong> {{ profile.current_focus | e }}</p>
+
+## Selected Projects
+
+<ul>
+{% for repo in profile_stats.selected_repos %}
+  <li><a href="{{ repo.url | e }}"><strong>{{ repo.name | e }}</strong></a> — {{ repo.description | e }}{% if repo.language and repo.language != "—" %} <code>{{ repo.language | e }}</code>{% endif %}</li>
+{% endfor %}
+</ul>
+
+## GitHub Activity
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="assets/generated/stats-panel-light.svg?v={{ sha }}" />
   <img src="assets/generated/stats-panel.svg?v={{ sha }}" width="100%" alt="GitHub contribution ladder, language mix, and activity stats" />
 </picture>
 
-<br/>
+## Tools I Use
 
-<img src="assets/generated/section-header-featured-project.svg?v={{ sha }}" width="100%" alt="Featured Project" />
-
-<div style="background-color:#0d1117; color:#e6edf3; padding:16px;">
-<a href="{{ featured_repo.url }}">
-<picture>
-  <source media="(max-width: 600px)" srcset="assets/shipping-cargo-route-mobile.gif?v={{ sha }}-black-description" />
-  <img src="assets/shipping-cargo-route.gif?v={{ sha }}-black-description" width="100%" alt="{{ featured_repo.name }}: {{ featured_repo.description }} Animated cargo route that pauses at warehouse, dispatch, transit hub, and delivery milestones." />
-</picture>
-</a>
-<p>A logistics platform for managing end-to-end cargo operations.<br/>
-Track shipments from warehouse intake through dispatch and delivery.<br/>
-Follow each parcel as it moves through transit hubs.<br/>
-Coordinate fleet activity and dispatch workflows in one place.<br/>
-Get a clear view of shipment progress at every milestone.</p>
-</div>
-
-<br/>
-
-<img src="assets/generated/section-header-skill-set.svg?v={{ sha }}" width="100%" alt="Skill Set" />
 <picture>
   <source media="(max-width: 600px)" srcset="assets/generated/skills-grid-mobile.svg?v={{ sha }}-larger-icons" />
-  <img src="assets/generated/skills-grid.svg?v={{ sha }}-larger-icons" width="100%" alt="Technology skills with enlarged recognizable language and tool icons" />
+  <img src="assets/generated/skills-grid.svg?v={{ sha }}-larger-icons" width="100%" alt="Languages and tools I use across full-stack development and applied AI" />
 </picture>
 
-<br/>
+---
 
 <div align="center">
 <img src="assets/generated/pixel-strip.svg?v={{ sha }}" width="280" height="18" alt="Green pixel art footer" />
-
-**{{ profile.tagline_footer }}**
 </div>

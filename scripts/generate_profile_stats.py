@@ -333,21 +333,35 @@ def fetch_public_contribution_calendar(session: requests.Session, data: dict) ->
         return False
 
 
+def configured_repositories(profile: dict, cached_repositories: list[dict]) -> list[dict]:
+    cached_by_name = {str(item.get("name", "")).lower(): item for item in cached_repositories}
+    result = []
+    for item in profile["selected_repos"]:
+        previous = cached_by_name.get(item["name"].lower(), {})
+        result.append({
+            **previous,
+            **item,
+            "description": item.get("summary") or item.get("fallback") or previous.get("description") or "Project description unavailable.",
+            "language": previous.get("language") or "—",
+            "stars": previous.get("stars", "—"),
+            "url": previous.get("url") or f"https://github.com/{USERNAME}/{item['name']}",
+        })
+    return result
+
+
 def fetch_profile_data(profile: dict, cached: dict, offline: bool = False) -> dict:
     data = {**fallback_data(), **cached}
+    cached_repositories = data.get("selected_repos", [])
     if offline:
-        if not data["selected_repos"]:
-            data["selected_repos"] = [
-                dict(item, description=item["fallback"], language="—", stars="—",
-                     url=f"https://github.com/{USERNAME}/{item['name']}")
-                for item in profile["selected_repos"]
-            ]
+        data["selected_repos"] = configured_repositories(profile, cached_repositories)
         return data
     session = requests.Session()
     session.headers.update({"Accept": "application/vnd.github+json", "User-Agent": "MERCIA-lab-profile-builder"})
     token = os.getenv("GITHUB_TOKEN")
     if token:
         session.headers["Authorization"] = f"Bearer {token}"
+    # The profile configuration is authoritative; do not append new selections to stale cache entries.
+    data["selected_repos"] = []
     try:
         response = session.get(f"{API}/users/{USERNAME}/repos", params={"per_page": 100, "type": "owner"}, timeout=20)
         response.raise_for_status()
@@ -389,7 +403,7 @@ def fetch_profile_data(profile: dict, cached: dict, offline: bool = False) -> di
                     repo = repo_resp.json()
             data["selected_repos"].append({
                 **item,
-                "description": (repo or {}).get("description") or item["fallback"],
+                "description": item.get("summary") or (repo or {}).get("description") or item.get("fallback") or "Project description unavailable.",
                 "language": (repo or {}).get("language") or "—",
                 "stars": (repo or {}).get("stargazers_count", 0),
                 "url": (repo or {}).get("html_url") or f"https://github.com/{USERNAME}/{item['name']}",
@@ -425,9 +439,7 @@ def fetch_profile_data(profile: dict, cached: dict, offline: bool = False) -> di
         print(f"GitHub GraphQL unavailable; falling back to the public calendar: {exc}", file=sys.stderr)
         fetch_public_contribution_calendar(session, data)
     if not data["selected_repos"]:
-        data["selected_repos"] = [dict(item, description=item["fallback"], language="—", stars="—",
-                                       url=f"https://github.com/{USERNAME}/{item['name']}")
-                                  for item in profile["selected_repos"]]
+        data["selected_repos"] = configured_repositories(profile, cached_repositories)
     return data
 
 
@@ -482,6 +494,11 @@ def stats_panel(data: dict, light: bool = False) -> str:
     card = "#ffffff" if light else PALETTE["card"]
     fg = "#24292f" if light else PALETTE["heading"]
     muted = "#57606a" if light else PALETTE["muted"]
+    activity_title = "ACTIVITY RADAR" if data["radar_available"] else "ACTIVITY DETAILS"
+    activity_visual = radar_panel(data, 720, 160, 62) if data["radar_available"] else (
+        f'<text x="720" y="145" fill="{muted}" text-anchor="middle" font-family="monospace" font-size="11">Detailed breakdown unavailable</text>'
+        f'<text x="720" y="164" fill="{muted}" text-anchor="middle" font-family="monospace" font-size="10">Contribution history is shown at left.</text>'
+    )
     # Draw a contribution calendar as an isometric plane with deterministic heights.
     days = data.get("days", [])[-371:]
     if len(days) < 371:
@@ -509,8 +526,8 @@ def stats_panel(data: dict, light: bool = False) -> str:
 <text x="875" y="30" fill="{muted}" text-anchor="end" font-family="monospace" font-size="10">UPDATED {iso.year}-W{iso.week:02d}</text>
 <path d="M18 42H882" stroke="{PALETTE['border']}"/>
 {"".join(cells)}{"".join(bars)}
-<text x="610" y="68" fill="{muted}" font-family="monospace" font-size="10">{"ACTIVITY RADAR" if data['radar_available'] else "RADAR / TYPE DATA PENDING"}</text>
-{radar_panel(data, 720, 160, 62)}
+<text x="610" y="68" fill="{muted}" font-family="monospace" font-size="10">{activity_title}</text>
+{activity_visual}
 <text x="30" y="340" fill="{muted}" font-family="monospace" font-size="10">LANGUAGE MIX</text>
 {donut(data, 78, 402, 28)}
 <path d="M24 440H876" stroke="{PALETTE['border']}"/>
@@ -845,28 +862,17 @@ def main() -> None:
     write_if_changed(ASSETS / "pixel-banner.svg", banner_svg(profile["name"], profile["handle"], profile["tagline"], seed))
     write_if_changed(ASSETS / "pixel-banner-light.svg", banner_svg(profile["name"], profile["handle"], profile["tagline"], seed, True))
     write_if_changed(ASSETS / "pixel-divider.svg", pixel_divider(seed))
-    headings = {"who-i-am": "WHO I AM", "what-i-do": "WHAT I DO", "vision": "VISION", "beyond-code": "BEYOND CODE", "featured-project": "FEATURED PROJECT", "skill-set": "SKILL SET"}
-    for index, (slug, title) in enumerate(headings.items()):
-        write_if_changed(GENERATED / f"heading-{slug}.svg", heading_svg(title))
-        write_if_changed(GENERATED / f"divider-{slug}.svg", glitch_svg(seed + index * 197, 470))
-        write_if_changed(GENERATED / f"section-header-{slug}.svg", section_header_svg(title, seed + index * 197))
     write_if_changed(GENERATED / "stats-panel.svg", stats_panel(data))
     write_if_changed(GENERATED / "stats-panel-light.svg", stats_panel(data, True))
     write_if_changed(CACHE, json.dumps(data, ensure_ascii=False, sort_keys=True, indent=2))
-    featured_project = data["selected_repos"][0]
-    write_binary_if_changed(ASSETS / "shipping-cargo-route.gif", cargo_route_gif(900, featured_project))
-    write_binary_if_changed(ASSETS / "shipping-cargo-route-mobile.gif", cargo_route_gif(360, featured_project))
     write_if_changed(GENERATED / "pixel-strip.svg", f'<svg xmlns="http://www.w3.org/2000/svg" width="280" height="18" viewBox="0 0 280 18">{pixel_mosaic(seed + 991, 0, 1, 35, 2, 8)}</svg>')
     write_if_changed(GENERATED / "skills-grid.svg", skills_grid_svg(profile, 8, 900))
     write_if_changed(GENERATED / "skills-grid-mobile.svg", skills_grid_svg(profile, 4, 360))
     socials_html = social_bar(profile, sha)
-    write_if_changed(ICONS / "social-pixels-left.svg", f'<svg xmlns="http://www.w3.org/2000/svg" width="16" height="40" viewBox="0 0 16 40">{pixel_mosaic(seed + 71, 0, 0, 2, 5, 8)}</svg>')
-    write_if_changed(ICONS / "social-pixels-right.svg", f'<svg xmlns="http://www.w3.org/2000/svg" width="16" height="40" viewBox="0 0 16 40">{pixel_mosaic(seed + 107, 0, 0, 2, 5, 8)}</svg>')
-
     env = Environment(loader=FileSystemLoader(str(ROOT / "templates")), undefined=StrictUndefined,
                       autoescape=False, keep_trailing_newline=True)
     template = env.get_template("README.md.j2")
-    rendered = template.render(profile=profile, featured_repo=data["selected_repos"][0], iso_week=iso_week,
+    rendered = template.render(profile=profile, iso_week=iso_week,
                                sha=sha,
                                profile_stats={
                                    **data,
