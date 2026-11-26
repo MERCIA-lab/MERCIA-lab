@@ -44,21 +44,11 @@
 
 <br/>
 
-<img src="assets/generated/section-header-featured-project.svg?v={{ sha }}" width="100%" alt="Featured Project" />
+<img src="assets/generated/section-header-featured-project.svg?v={{ sha }}" width="100%" alt="Featured Projects" />
 
-<div style="background-color:#0d1117; color:#e6edf3; padding:16px;">
-<a href="{{ featured_repo.url }}">
-<picture>
-  <source media="(max-width: 600px)" srcset="assets/shipping-cargo-route-mobile.gif?v={{ sha }}-black-description" />
-  <img src="assets/shipping-cargo-route.gif?v={{ sha }}-black-description" width="100%" alt="{{ featured_repo.name }}: {{ featured_repo.description }} Animated cargo route that pauses at warehouse, dispatch, transit hub, and delivery milestones." />
-</picture>
-</a>
-<p>A logistics platform for managing end-to-end cargo operations.<br/>
-Track shipments from warehouse intake through dispatch and delivery.<br/>
-Follow each parcel as it moves through transit hubs.<br/>
-Coordinate fleet activity and dispatch workflows in one place.<br/>
-Get a clear view of shipment progress at every milestone.</p>
-</div>
+{% for repo in repos %}
+<a href="{{ repo.url }}"><strong>{{ repo.name }}</strong></a> — {{ repo.description }}<br/>
+{% endfor %}
 
 <br/>
 

@@ -2,31 +2,31 @@
 # Keep repository names and links as public GitHub URLs. Empty portfolio means no portfolio button.
 name: Meek Dieu Merci NUKURI
 handle: MERCIA-lab
-tagline: "COMPUTER SCIENCE / AI & SOFTWARE ENGINEER"
-location: Austin, Texas
+tagline: "FULL-STACK & AI DEVELOPER"
+location: Kigali, Rwanda
 email: meek@beullashop.com
-who_i_am: "I'm Meek Dieu Merci NUKURI, a Computer Science student drawn to the point where software engineering, data, and applied AI meet. I study algorithms, data structures, and system design, then use personal projects to turn that theory into working products. I care about understanding how the pieces fit together: what a person needs, how an interface communicates it, and what the services behind it must do reliably."
-what_i_do: "I build full-stack applications and backend services with TypeScript, JavaScript, and Python. My projects use tools such as Next.js, NestJS, FastAPI, PostgreSQL, and Docker. I have explored logistics workflows through shipment tracking, fleet, warehouse, and dispatch features; financial planning through risk evaluation and portfolio analytics; and productivity through a daily routine tracker. I also build practical AI projects and keep developing my experience with machine-learning systems."
-vision: "I want to create dependable, intelligent software that makes complicated tasks easier and earns the trust of the people who use it. That means paying attention to clear product behavior, careful data handling, resilient services, and architecture that can grow without becoming difficult to change. I am especially interested in applied machine learning, deep learning, LLM workflows, and the engineering needed to take those ideas into useful products."
-beyond_code: "Good engineering starts with curiosity: asking who a feature helps, what assumptions a system makes, and how it may fail in the real world. I enjoy learning across software, AI, and infrastructure, then sharing what I learn through projects and open-source work. I value clear communication, steady practice, and thoughtful problem solving as much as the code itself."
-tagline_footer: "Building thoughtful software, one project and one lesson at a time."
+who_i_am: "I build and ship production software. Founder of Cardo, an offline-first school platform serving Rwandan schools. Developer at DijitalPi, building UsagEX, a usage tracker for Claude and Codex on iOS and Android. I work end-to-end: database, API, frontend, background jobs, CI and deploy."
+what_i_do: "Cardo joins attendance and marks to flag learners at risk of dropping out. It runs offline on low-cost phones, syncs when the connection returns, and produces QR-verified report cards. Built with Django, PostgreSQL with row-level security, and encrypted local storage. UsagEX tracks AI tool limits, sends alerts before you hit them, and lets you race friends in duels. At Beulla Shopping I designed the full e-commerce system with WhatsApp ordering and payments, growing income by 4.9% in 11 months."
+vision: "Ship dependable software that earns trust. Clear product behavior, careful data handling, resilient services, architecture that grows without becoming difficult to change."
+beyond_code: "University of Rwanda, Class of 2028. Diploma in Cyber Security (score 87). I learn across software, AI, and infrastructure, then put it into products."
+tagline_footer: "Ship it. Learn from it. Ship it again."
 links:
   github: https://github.com/MERCIA-lab
   linkedin: https://www.linkedin.com/in/meek-dieu-merci-09589b434/
   x: https://twitter.com/MERCIA_lab
   gmail: mailto:meek@beullashop.com
-  portfolio: ""
+  portfolio: https://meekdev.vercel.app
 selected_repos:
+  - name: KoSys
+    fallback: "Cardo: offline-first school platform for attendance, marks, risk flags, and QR-verified report cards."
   - name: Shipping-Tracking-System
     fallback: Logistics platform for shipment tracking, fleet, warehouse, and dispatch workflows.
-  - name: FreeMCue
-    fallback: Python and AI project.
   - name: Financial-Advisor-System
-    fallback: Financial planning and portfolio analytics project.
-  - name: daily-routine-tracker
-    fallback: Application for tracking daily routines.
+    fallback: Financial planning, risk scoring, and portfolio analytics.
+  - name: FreeMCue
+    fallback: macOS meeting assistant that hides during screen sharing and runs local language models.
 skills:
-  - [HTML, CSS, JS, TS, React, Next.js, Tailwind, Node.js]
-  - [Express, NestJS, FastAPI, C, C++, Python, PyTorch, TensorFlow]
-  - [OpenCV, PostgreSQL, MySQL, MongoDB, Redis, Docker, AWS, Git]
-  - [GitHub, Linux, Bash, VS Code, Figma]
+  - [TypeScript, JavaScript, Python, Java, React, Next.js, Tailwind, Node.js]
+  - [Django, NestJS, FastAPI, Spring Boot, Express, PostgreSQL, Redis, Docker]
+  - [AWS, Git, GitHub Actions, Linux, Bash, Playwright, Prisma, Figma]
+  - [Claude Code, AI Tools, System Design, Cybersecurity]

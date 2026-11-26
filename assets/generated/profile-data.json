@@ -1,36 +1,8 @@
 {
   "activity_available": true,
   "commits": 0,
-  "contributions": 128,
+  "contributions": 431,
   "days": [
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
-    0,
     0,
     0,
     0,
@@ -368,57 +340,89 @@
     0,
     8,
     3,
-    5,
-    4
+    7,
+    24,
+    26,
+    13,
+    7,
+    53,
+    24,
+    14,
+    22,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    2,
+    16,
+    28,
+    52,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    22,
+    0,
+    1
   ],
-  "followers": 0,
-  "following": 0,
-  "forks": 0,
+  "followers": 3,
+  "following": 2,
+  "forks": 2,
   "issues": 0,
   "languages": [
     {
-      "bytes": 331307,
-      "color": "#3178c6",
-      "name": "TypeScript",
-      "percent": 51.8
-    },
-    {
-      "bytes": 133083,
-      "color": "#f1e05a",
-      "name": "JavaScript",
-      "percent": 20.8
-    },
-    {
-      "bytes": 86433,
-      "color": "#e34c26",
-      "name": "HTML",
-      "percent": 13.5
-    },
-    {
-      "bytes": 38044,
-      "color": "#b07219",
-      "name": "Java",
-      "percent": 6.0
-    },
-    {
-      "bytes": 33575,
+      "bytes": 18635963,
       "color": "#3572a5",
       "name": "Python",
-      "percent": 5.3
+      "percent": 92.29115271957845
     },
     {
-      "bytes": 31636,
+      "bytes": 537325,
+      "color": "#f1e05a",
+      "name": "JavaScript",
+      "percent": 2.661002473284986
+    },
+    {
+      "bytes": 339634,
+      "color": "#e34c26",
+      "name": "HTML",
+      "percent": 1.681974436349831
+    },
+    {
+      "bytes": 296795,
+      "color": "#8b949e",
+      "name": "Batchfile",
+      "percent": 1.4698222287416693
+    },
+    {
+      "bytes": 173191,
       "color": "#563d7c",
       "name": "CSS",
-      "percent": 2.6
+      "percent": 0.8576963278289677
     }
   ],
   "pulls": 0,
   "radar_available": false,
   "repos": 0,
-  "repository_data_available": false,
+  "repository_data_available": true,
   "reviews": 0,
   "selected_repos": [
+    {
+      "description": "Cardo: offline-first school platform for attendance, marks, risk flags, and QR-verified report cards.",
+      "fallback": "Cardo: offline-first school platform for attendance, marks, risk flags, and QR-verified report cards.",
+      "language": "—",
+      "name": "KoSys",
+      "stars": 0,
+      "url": "https://github.com/MERCIA-lab/KoSys"
+    },
     {
       "description": "Logistics platform for shipment tracking, fleet, warehouse, and dispatch workflows.",
       "fallback": "Logistics platform for shipment tracking, fleet, warehouse, and dispatch workflows.",
@@ -426,14 +430,6 @@
       "name": "Shipping-Tracking-System",
       "stars": "—",
       "url": "https://github.com/MERCIA-lab/Shipping-Tracking-System"
-    },
-    {
-      "description": "Python and AI project.",
-      "fallback": "Python and AI project.",
-      "language": "—",
-      "name": "FreeMCue",
-      "stars": "—",
-      "url": "https://github.com/MERCIA-lab/FreeMCue"
     },
     {
       "description": "Financial planning and portfolio analytics project.",
@@ -444,14 +440,14 @@
       "url": "https://github.com/MERCIA-lab/Financial-Advisor-System"
     },
     {
-      "description": "Application for tracking daily routines.",
-      "fallback": "Application for tracking daily routines.",
+      "description": "Python and AI project.",
+      "fallback": "Python and AI project.",
       "language": "—",
-      "name": "daily-routine-tracker",
+      "name": "FreeMCue",
       "stars": "—",
-      "url": "https://github.com/MERCIA-lab/daily-routine-tracker"
+      "url": "https://github.com/MERCIA-lab/FreeMCue"
     }
   ],
-  "stars": 0,
-  "user_data_available": false
+  "stars": 12,
+  "user_data_available": true
 }
