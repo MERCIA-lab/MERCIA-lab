@@ -39,6 +39,15 @@
 
 ## Tools I Use
 
+<img src="assets/generated/section-header-featured-project.svg?v={{ sha }}" width="100%" alt="Featured Projects" />
+
+{% for repo in repos %}
+<a href="{{ repo.url }}"><strong>{{ repo.name }}</strong></a> — {{ repo.description }}<br/>
+{% endfor %}
+
+<br/>
+
+<img src="assets/generated/section-header-skill-set.svg?v={{ sha }}" width="100%" alt="Skill Set" />
 <picture>
   <source media="(max-width: 600px)" srcset="assets/generated/skills-grid-mobile.svg?v={{ sha }}-larger-icons" />
   <img src="assets/generated/skills-grid.svg?v={{ sha }}-larger-icons" width="100%" alt="Languages and tools I use across full-stack development and applied AI" />

@@ -394,6 +394,7 @@ def fetch_profile_data(profile: dict, cached: dict, offline: bool = False) -> di
             [dict(item, percent=100 * item["bytes"] / total) for item in language_totals.values()],
             key=lambda item: item["bytes"], reverse=True,
         )[:5]
+        data["selected_repos"] = []
         repo_by_name = {repo["name"].lower(): repo for repo in repositories}
         for item in profile["selected_repos"]:
             repo = repo_by_name.get(item["name"].lower())
@@ -872,7 +873,7 @@ def main() -> None:
     env = Environment(loader=FileSystemLoader(str(ROOT / "templates")), undefined=StrictUndefined,
                       autoescape=False, keep_trailing_newline=True)
     template = env.get_template("README.md.j2")
-    rendered = template.render(profile=profile, iso_week=iso_week,
+    rendered = template.render(profile=profile, featured_repo=data["selected_repos"][0], repos=data["selected_repos"], iso_week=iso_week,
                                sha=sha,
                                profile_stats={
                                    **data,

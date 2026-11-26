@@ -1,7 +1,7 @@
 {
   "activity_available": true,
   "commits": 0,
-  "contributions": 430,
+  "contributions": 431,
   "days": [
     0,
     0,
@@ -370,7 +370,8 @@
     0,
     0,
     22,
-    0
+    0,
+    1
   ],
   "followers": 3,
   "following": 2,
@@ -378,34 +379,34 @@
   "issues": 0,
   "languages": [
     {
-      "bytes": 18713991,
+      "bytes": 18635963,
       "color": "#3572a5",
       "name": "Python",
-      "percent": 92.4337546659583
+      "percent": 92.29115271957845
     },
     {
-      "bytes": 562619,
+      "bytes": 537325,
       "color": "#f1e05a",
       "name": "JavaScript",
-      "percent": 2.7789361775586405
+      "percent": 2.661002473284986
     },
     {
-      "bytes": 401167,
+      "bytes": 339634,
       "color": "#e34c26",
       "name": "HTML",
-      "percent": 1.98147856638803
+      "percent": 1.681974436349831
     },
     {
-      "bytes": 331307,
-      "color": "#3178c6",
-      "name": "TypeScript",
-      "percent": 1.636420043010315
+      "bytes": 296795,
+      "color": "#8b949e",
+      "name": "Batchfile",
+      "percent": 1.4698222287416693
     },
     {
-      "bytes": 181814,
+      "bytes": 173191,
       "color": "#563d7c",
       "name": "CSS",
-      "percent": 0.8980313536987671
+      "percent": 0.8576963278289677
     }
   ],
   "pulls": 0,
@@ -415,15 +416,24 @@
   "reviews": 0,
   "selected_repos": [
     {
-      "description": "An open-source macOS AI copilot experiment for meeting support, using a bring-your-own-key approach.",
+      "description": "Cardo: offline-first school platform for attendance, marks, risk flags, and QR-verified report cards.",
+      "fallback": "Cardo: offline-first school platform for attendance, marks, risk flags, and QR-verified report cards.",
       "language": "—",
-      "name": "FreeMCue",
-      "stars": "—",
-      "summary": "An open-source macOS AI copilot experiment for meeting support, using a bring-your-own-key approach.",
-      "url": "https://github.com/MERCIA-lab/FreeMCue"
+      "name": "KoSys",
+      "stars": 0,
+      "url": "https://github.com/MERCIA-lab/KoSys"
     },
     {
-      "description": "A financial planning app exploring risk evaluation and portfolio analytics.",
+      "description": "Logistics platform for shipment tracking, fleet, warehouse, and dispatch workflows.",
+      "fallback": "Logistics platform for shipment tracking, fleet, warehouse, and dispatch workflows.",
+      "language": "—",
+      "name": "Shipping-Tracking-System",
+      "stars": "—",
+      "url": "https://github.com/MERCIA-lab/Shipping-Tracking-System"
+    },
+    {
+      "description": "Financial planning and portfolio analytics project.",
+      "fallback": "Financial planning and portfolio analytics project.",
       "language": "—",
       "name": "Financial-Advisor-System",
       "stars": "—",
@@ -431,12 +441,12 @@
       "url": "https://github.com/MERCIA-lab/Financial-Advisor-System"
     },
     {
-      "description": "A personal productivity app for organizing routines and tracking consistency.",
+      "description": "Python and AI project.",
+      "fallback": "Python and AI project."
       "language": "—",
-      "name": "daily-routine-tracker",
+      "name": "FreeMCue",
       "stars": "—",
-      "summary": "A personal productivity app for organizing routines and tracking consistency.",
-      "url": "https://github.com/MERCIA-lab/daily-routine-tracker"
+      "url": "https://github.com/MERCIA-lab/FreeMCue"
     }
   ],
   "stars": 12,
