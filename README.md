@@ -107,6 +107,7 @@ A school platform for Rwanda. It brings attendance, marks, report cards, fees an
 <img src="assets/icons-tools/hugging-face.svg" height="60" alt="Hugging Face" />
 <img src="assets/icons-tools/scikit-learn.svg" height="60" alt="scikit-learn" />
 <img src="assets/icons-tools/claude-code.svg" height="60" alt="Claude Code" />
+<img src="assets/icons-tools/grok.svg" height="60" alt="Grok" />
 </p>
 
 ## Contributions
