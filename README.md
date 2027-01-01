@@ -112,7 +112,7 @@ A school platform for Rwanda. It brings attendance, marks, report cards, fees an
 
 ## Contributions
 
-<p><img src="assets/contributions.svg" width="100%" alt="909 contributions in the last year: 870 commits and 12 pull requests, drawn as a chart with one block per day" /><br/><sub>The year to 1 January 2027.</sub></p>
+<p><img src="https://raw.githubusercontent.com/MERCIA-lab/MERCIA-lab/chart/contributions.svg" width="100%" alt="My GitHub contributions over the last year, drawn as a chart with one block per day" /></p>
 
 ## Education
 
