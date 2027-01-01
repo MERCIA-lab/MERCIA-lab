@@ -18,10 +18,10 @@ A school platform for Rwanda. It brings attendance, marks, report cards, fees an
 - **[Shill Soko](https://github.com/MERCIA-lab/Shill-iSokko-All-in-One-Version)** · online stores with shipment and truck tracking, in progress
 - **[iMeek](https://github.com/MERCIA-lab/isoko-Shopify-Inspired-)** · a Shopify-style platform split into small services, in progress
 - **[Financial Advisor](https://github.com/MERCIA-lab/Financial-Advisor-System)** · clients, their securities and how their money is spread
-- **[Norrsken House Kigali](https://norrsken-house.vercel.app)** · an unofficial redesign concept, live to try
 - **[Echo Fitness](https://github.com/MERCIA-lab/Smart-Gym-Landing-Page)** · a black and white website for a gym
 - **Portfolio Paper** · write your experience once and get a page to share
 - **Daily Routine Tracker** · daily habits, streaks and weekly progress
+- **[FreeMCue](https://github.com/MERCIA-lab/FreeMCue)** · an open-source AI assistant for macOS
 
 ## Experience
 
