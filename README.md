@@ -2,7 +2,7 @@
 
 I'm a software engineer in Kigali, Rwanda, and the founder of Cardo. I design, build and ship whole products: the database, the API, the screens, and the server they run on.
 
-[Portfolio](https://meek.cardorw.com) · [LinkedIn](https://www.linkedin.com/in/meek-dieu-merci-09589b434/) · [X](https://x.com/MERCIA_lab) · [Email](mailto:meek@beullashop.com)
+[Portfolio](https://meek.cardorw.com) · [LinkedIn](https://www.linkedin.com/in/meek-dieu-merci-09589b434/) · [X](https://x.com/MeekPrompt004) · [Email](mailto:meek@beullashop.com)
 
 ## Cardo
 
