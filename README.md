@@ -109,6 +109,10 @@ A school platform for Rwanda. It brings attendance, marks, report cards, fees an
 <img src="assets/icons-tools/claude-code.svg" height="60" alt="Claude Code" />
 </p>
 
+## Contributions
+
+<p><img src="assets/contributions.svg" width="100%" alt="909 contributions in the last year: 870 commits and 12 pull requests, drawn as a chart with one block per day" /><br/><sub>The year to 1 January 2027.</sub></p>
+
 ## Education
 
 - **BSc Computer Science** · University of Rwanda, class of 2028
